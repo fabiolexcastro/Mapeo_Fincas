@@ -85,6 +85,50 @@ make.rcls.fera <- function(name, shpe, shet){
   return(shp)
 }
 
+## Graph of the ranges (vles = NULL: only the ranges; with vles: the farm values as points)
+make.grph <- function(tble, vles = NULL, ttle, fout){
+  # tble <- tble ; vles <- vles ; ttle <- 'Rangos y valores de La Fiera' ; fout <- './output/rangos_valores_Fiera.png'
+  cat('Graph: ', ttle, '\n')
+  
+  ### Open ends (< and >): 25% of the finite span, extended up to the farm values
+  lmt <- tble %>%
+    group_by(keyy) %>%
+    summarise(fmn = min(lwr[is.finite(lwr)]), fmx = max(lwr[is.finite(lwr)])) %>%
+    mutate(pad = ifelse(fmx > fmn, (fmx - fmn) * 0.25, abs(fmx) * 0.25),
+           emn = fmn - pad,
+           emx = fmx + pad)
+  if(!is.null(vles)){
+    vlm <- vles %>% group_by(keyy) %>% summarise(vmn = min(vlue, na.rm = T), vmx = max(vlue, na.rm = T))
+    lmt <- lmt %>% left_join(vlm, by = 'keyy') %>% mutate(emn = pmin(emn, vmn, na.rm = T), emx = pmax(emx, vmx, na.rm = T))
+  }
+  tbl <- tble %>%
+    inner_join(lmt, by = 'keyy') %>%
+    mutate(xmn = ifelse(is.infinite(lwr), emn, lwr),
+           xmx = ifelse(is.na(upr), emx, upr))
+  
+  ### Graph
+  ggp <- ggplot(data = tbl) +
+    geom_rect(aes(xmin = xmn, xmax = xmx, ymin = 0, ymax = 1, fill = hexa), col = 'white', linewidth = 0.3) +
+    geom_text(aes(x = (xmn + xmx) / 2, y = 0.5, label = ctgr), size = 2, angle = 90, col = 'grey15') +
+    scale_fill_identity() +
+    facet_wrap(~ vrbl, scales = 'free_x', ncol = 5) +
+    labs(x = NULL, y = NULL, title = ttle,
+         subtitle = 'Cada clase va desde su límite inferior hasta el inferior de la siguiente (igual que findInterval)') +
+    theme_minimal(base_size = 9) +
+    theme(axis.text.y = element_blank(),
+          panel.grid = element_blank(),
+          strip.text = element_text(face = 'bold'),
+          plot.title = element_text(face = 'bold'),
+          plot.background = element_rect(fill = 'white', colour = NA))
+  if(!is.null(vles)){
+    ggp <- ggp + geom_jitter(data = vles, aes(x = vlue, y = 0.5), width = 0, height = 0.3, size = 1.3, shape = 21, fill = 'white', col = 'black')
+  }
+  ggsave(plot = ggp, filename = fout, units = 'in', width = 12, height = 10, dpi = 300)
+  cat('Done!\n')
+  return(ggp)
+}
+
+
 # Ranges ------------------------------------------------------------------
 shts <- grep('^Rango_', readxl::excel_sheets(path), value = T) %>% setdiff('Rango_3vbajo')
 print(shts)
