@@ -120,3 +120,12 @@ clrs <- map_dfr(.x = shts, .f = function(s){
          keyy = nrml.name(vrbl),
          hexa = paste0('#', str_remove(str_squish(hexa), '^#'))) %>%
   dplyr::select(keyy, ctgr, hexa)
+
+## Effective limits: each class goes from its lower limit to the next one (what findInterval does)
+tble <- rnge %>%
+  inner_join(clrs, by = c('keyy', 'ctgr')) %>%
+  group_by(keyy) %>%
+  mutate(upr = lead(lwr),
+         chck = !is.na(upr) & upr <= lwr) %>%
+  ungroup() %>%
+  mutate(vrbl = factor(vrbl, levels = unique(vrbl)))
