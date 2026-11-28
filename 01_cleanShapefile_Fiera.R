@@ -102,3 +102,5 @@ rnge <- map_dfr(.x = shts, .f = function(s){
          keyy = nrml.name(vrbl),
          lwr = ifelse(str_detect(rnge, '<'), -Inf, parse_number(rnge)) / ifelse(str_detect(rnge, '%'), 100, 1))
 rnge
+
+library(ggplot2)
