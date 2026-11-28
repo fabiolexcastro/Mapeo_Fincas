@@ -11,3 +11,5 @@ mr.SALIDA = os.path.join(ROOT, "maps")
 proyecto = arcpy.mp.ArcGISProject("CURRENT")
 tabla = mr.leer_rangos(os.path.join(ROOT, "Bdatos_Fiera_Automatizacion_v3.xlsx"))
 print('Done')
+
+## 1 sola variable
