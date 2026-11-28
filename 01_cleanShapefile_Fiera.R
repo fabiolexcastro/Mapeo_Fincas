@@ -104,3 +104,19 @@ rnge <- map_dfr(.x = shts, .f = function(s){
 rnge
 
 library(ggplot2)
+
+# Graph of the ranges -----------------------------------------------------
+
+## Colors per variable and category (the same name can change color by sheet:
+## 'Adecuado' is Light Apple in Rango_Foliar and Leaf Green in Rango_Raices)
+clrs <- map_dfr(.x = shts, .f = function(s){
+  readxl::read_excel(path, sheet = s, col_types = 'text') %>%
+    dplyr::select(ctgr = 1, hexa = 3, 4:last_col()) %>%
+    pivot_longer(-c(ctgr, hexa), names_to = 'vrbl', values_to = 'rnge') %>%
+    drop_na(rnge) %>%
+    mutate(vrbl = if(s %in% c('Rango_pH', 'Rango_CE', 'Rango_PSI')) paste0(vrbl, '_sue') else vrbl)
+}) %>%
+  mutate(ctgr = str_squish(ctgr),
+         keyy = nrml.name(vrbl),
+         hexa = paste0('#', str_remove(str_squish(hexa), '^#'))) %>%
+  dplyr::select(keyy, ctgr, hexa)
