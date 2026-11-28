@@ -1,4 +1,3 @@
-#
 import os, sys, importlib, arcpy
 ROOT = r"C:\Users\chern\OneDrive\ALIA2\Proyectos\Banano\Clientes\FINCABENE_VincentDurin\Fertilizacion\Fiera_Nutricion_GIS\Fiera_Automatizacion_Nutricion_gis"
 
@@ -15,3 +14,6 @@ print('Done')
 
 errores = mr.crear_mapas("Fiera", "Layout", "Fiera_rcl", variables=["N"], rangos=tabla, aprx=proyecto)
 errores
+
+mapitas = mr.crear_mapas("Fiera", "Layout", "Fiera_rcl", rangos=tabla, aprx=proyecto)
+
