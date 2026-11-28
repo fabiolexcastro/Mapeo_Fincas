@@ -129,3 +129,10 @@ tble <- rnge %>%
          chck = !is.na(upr) & upr <= lwr) %>%
   ungroup() %>%
   mutate(vrbl = factor(vrbl, levels = unique(vrbl)))
+
+## Classes that can never be reached (upper limit <= lower limit): check the Excel
+tble %>% filter(chck) %>% dplyr::select(vrbl, ctgr, rnge, lwr, upr)
+
+## To apply the function (only the ranges)
+gg.rnge <- make.grph(tble = tble, ttle = 'Rangos de reclasificación por variable', fout = glue('{dout}/rangos_variables.png'))
+gg.rnge
