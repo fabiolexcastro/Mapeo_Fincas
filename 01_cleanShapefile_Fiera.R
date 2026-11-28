@@ -88,3 +88,17 @@ make.rcls.fera <- function(name, shpe, shet){
 # Ranges ------------------------------------------------------------------
 shts <- grep('^Rango_', readxl::excel_sheets(path), value = T) %>% setdiff('Rango_3vbajo')
 print(shts)
+
+
+## Rangos proceso básico 
+rnge <- map_dfr(.x = shts, .f = function(s){
+  readxl::read_excel(path, sheet = s, col_types = 'text') %>%
+    dplyr::select(ctgr = 1, 4:last_col()) %>%
+    pivot_longer(-ctgr, names_to = 'vrbl', values_to = 'rnge') %>%
+    drop_na() %>%
+    mutate(vrbl = if(s %in% c('Rango_pH', 'Rango_CE', 'Rango_PSI')) paste0(vrbl, '_sue') else vrbl)
+}) %>%
+  mutate(ctgr = str_squish(ctgr),
+         keyy = nrml.name(vrbl),
+         lwr = ifelse(str_detect(rnge, '<'), -Inf, parse_number(rnge)) / ifelse(str_detect(rnge, '%'), 100, 1))
+rnge
