@@ -136,3 +136,25 @@ tble %>% filter(chck) %>% dplyr::select(vrbl, ctgr, rnge, lwr, upr)
 ## To apply the function (only the ranges)
 gg.rnge <- make.grph(tble = tble, ttle = 'Rangos de reclasificación por variable', fout = glue('{dout}/rangos_variables.png'))
 gg.rnge
+
+# To apply the function ---------------------------------------------------
+fera <- make.rcls.fera(name = 'Fiera', shpe = shpe, shet = 'Datos_F')
+
+# Check -------------------------------------------------------------------
+
+## Values with no category (should be empty)
+fera %>%
+  sf::st_drop_geometry() %>%
+  dplyr::select(UM, ends_with('_rcl')) %>%
+  pivot_longer(-UM, names_to = 'vrbl', values_to = 'ctgr') %>%
+  filter(is.na(ctgr))
+
+## Categories per variable
+fera %>%
+  sf::st_drop_geometry() %>%
+  dplyr::select(ends_with('_rcl')) %>%
+  pivot_longer(everything(), names_to = 'vrbl', values_to = 'ctgr') %>%
+  count(vrbl, ctgr) %>%
+  print(n = Inf)
+
+fera
