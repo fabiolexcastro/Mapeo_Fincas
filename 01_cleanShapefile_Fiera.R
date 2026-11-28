@@ -85,3 +85,6 @@ make.rcls.fera <- function(name, shpe, shet){
   return(shp)
 }
 
+# Ranges ------------------------------------------------------------------
+shts <- grep('^Rango_', readxl::excel_sheets(path), value = T) %>% setdiff('Rango_3vbajo')
+print(shts)
