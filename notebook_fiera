@@ -1,0 +1,2 @@
+import os, sys, importlib, arcpy
+ROOT = r"C:\Users\chern\OneDrive\ALIA2\Proyectos\Banano\Clientes\FINCABENE_VincentDurin\Fertilizacion\Fiera_Nutricion_GIS\Fiera_Automatizacion_Nutricion_gis"
