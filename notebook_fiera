@@ -13,4 +13,5 @@ proyecto = arcpy.mp.ArcGISProject("CURRENT")
 tabla = mr.leer_rangos(os.path.join(ROOT, "Bdatos_Fiera_Automatizacion_v3.xlsx"))
 print('Done')
 
-
+errores = mr.crear_mapas("Fiera", "Layout", "Fiera_rcl", variables=["N"], rangos=tabla, aprx=proyecto)
+errores
