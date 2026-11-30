@@ -24,4 +24,9 @@ nrml.name <- function(text){
   return(rsl)
 }
 
-
+## Join key: the Excel UM is numeric (1, 2, ...) and the shapefile Name is text ('1', '2', ...)
+nrml.keyy <- function(text){
+  # text <- c(1, '2', ' 3 ', 'A3,A4')
+  rsl <- text %>% as.character() %>% str_squish() %>% str_replace_all('\\s*,\\s*', '_') %>% toupper()
+  return(rsl)
+}
