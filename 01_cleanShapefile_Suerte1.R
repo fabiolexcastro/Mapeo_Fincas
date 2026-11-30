@@ -101,3 +101,5 @@ rnge
 # To apply the function ---------------------------------------------------
 srte <- make.rcls.srte(name = 'Suerte01', shpe = shpe, shet = 'Datos_S01')
 
+
+#
