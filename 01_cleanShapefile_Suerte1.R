@@ -101,5 +101,23 @@ rnge
 # To apply the function ---------------------------------------------------
 srte <- make.rcls.srte(name = 'Suerte01', shpe = shpe, shet = 'Datos_S01')
 
+# Check -------------------------------------------------------------------
+
+## Values with no category (should be empty)
+srte %>%
+  sf::st_drop_geometry() %>%
+  dplyr::select(UM, ends_with('_rcl')) %>%
+  pivot_longer(-UM, names_to = 'vrbl', values_to = 'ctgr') %>%
+  filter(is.na(ctgr))
+
+## Categories per variable
+srte %>%
+  sf::st_drop_geometry() %>%
+  dplyr::select(ends_with('_rcl')) %>%
+  pivot_longer(everything(), names_to = 'vrbl', values_to = 'ctgr') %>%
+  count(vrbl, ctgr) %>%
+  print(n = Inf)
+
+srte
 
 #
