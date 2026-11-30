@@ -83,3 +83,7 @@ make.rcls.srte <- function(name, shpe, shet){
   cat('Done!\n')
   return(shp)
 }
+
+# Ranges ------------------------------------------------------------------
+shts <- grep('^Rango_', readxl::excel_sheets(path), value = T) %>% setdiff('Rango_3vbajo')
+print(shts)
