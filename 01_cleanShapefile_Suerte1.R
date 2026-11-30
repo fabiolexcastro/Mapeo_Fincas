@@ -12,3 +12,14 @@ path <- './Bdatos_Suerte01_Automatizacion_v3.xlsx'
 shpe <- './data/Suerte1_Shapefile/Suerte01_UM_2026.shp'
 dout <- './output'
 dir.create(dout, showWarnings = F)
+
+# Functions ---------------------------------------------------------------
+
+## Normalize names (accents, spaces, case)
+nrml.name <- function(text){
+  # text <- 'Raíces Vivas totales'
+  rsl <- text %>% stringi::stri_trans_general('Latin-ASCII') %>% str_squish() %>% str_replace_all(' ', '_') %>% tolower()
+  return(rsl)
+}
+
+
