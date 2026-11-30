@@ -13,6 +13,8 @@ shpe <- './data/Suerte1_Shapefile/Suerte01_UM_2026.shp'
 dout <- './output'
 dir.create(dout, showWarnings = F)
 
+st_read(shpe)
+
 # Functions ---------------------------------------------------------------
 
 ## Normalize names (accents, spaces, case)
