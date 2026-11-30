@@ -30,3 +30,12 @@ nrml.keyy <- function(text){
   rsl <- text %>% as.character() %>% str_squish() %>% str_replace_all('\\s*,\\s*', '_') %>% toupper()
   return(rsl)
 }
+
+## Reclassify one variable: each class starts at its lower limit
+rcls.vctr <- function(vctr, vrbl){
+  # vctr <- c(2.1, 2.6, NA) ; vrbl <- 'N'
+  tbl <- rnge[rnge$keyy == nrml.name(vrbl), ]
+  rsl <- tbl$ctgr[findInterval(vctr, tbl$lwr)]
+  return(rsl)
+}
+
