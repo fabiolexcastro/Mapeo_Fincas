@@ -1,0 +1,4 @@
+import os, sys, importlib, arcpy
+proyecto = arcpy.mp.ArcGISProject("CURRENT")
+ROOT = proyecto.homeFolder   # carpeta del .aprx; debe tener 02_mapas_rcl.py y el Excel. Si no, pega la ruta: r"C:\...\S01_..."
+print(ROOT)
