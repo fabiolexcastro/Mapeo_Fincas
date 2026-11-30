@@ -13,8 +13,6 @@ shpe <- './data/Suerte1_Shapefile/Suerte01_UM_2026.shp'
 dout <- './output'
 dir.create(dout, showWarnings = F)
 
-st_read(shpe)
-
 # Functions ---------------------------------------------------------------
 
 ## Normalize names (accents, spaces, case)
@@ -99,3 +97,7 @@ rnge <- map_dfr(.x = shts, .f = function(s){
          keyy = nrml.name(vrbl),
          lwr = ifelse(str_detect(rnge, '<'), -Inf, parse_number(rnge)) / ifelse(str_detect(rnge, '%'), 100, 1))
 rnge
+
+# To apply the function ---------------------------------------------------
+srte <- make.rcls.srte(name = 'Suerte01', shpe = shpe, shet = 'Datos_S01')
+
