@@ -15,3 +15,7 @@ mr.SALIDA = os.path.join(ROOT, f"maps_Suerte01_{mr.FECHA_CORTA}")   # -> maps_Su
 print(mr.SALIDA)
 tabla = mr.leer_rangos(os.path.join(ROOT, "Bdatos_Suerte01_Automatizacion_v3.xlsx"))
 print('Done')
+
+##
+errores = mr.crear_mapas("S01", "Layout", "Suerte01_rcl", variables=["N"], rangos=tabla, aprx=proyecto)
+errores
