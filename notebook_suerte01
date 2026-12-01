@@ -1,13 +1,6 @@
+
+
 import os, sys, importlib, arcpy
 proyecto = arcpy.mp.ArcGISProject("CURRENT")
-ROOT = proyecto.homeFolder   
+ROOT = proyecto.homeFolder   # carpeta del .aprx; debe tener 02_mapas_rcl.py y el Excel. Si no, pega la ruta: r"C:\...\S01_..."
 print(ROOT)
-
-if ROOT not in sys.path:
-  sys.path.append(ROOT)
-  
-mr = importlib.import_module("02_mapas_rcl")
-importlib.reload(mr)
-  
-mr.FECHA, mr.FECHA_CORTA = "Noviembre 2026", "Nov2026"   
-mr.SALIDA = os.path.join(ROOT, f"maps_Suerte01_{mr.FECHA_CORTA}")
