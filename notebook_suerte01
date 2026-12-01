@@ -8,3 +8,10 @@ if ROOT not in sys.path:
     sys.path.append(ROOT)
 mr = importlib.import_module("02_mapas_rcl")
 importlib.reload(mr)
+
+##
+mr.FECHA, mr.FECHA_CORTA = "Noviembre 2026", "Nov2026"   # fecha del muestreo de Suerte 1
+mr.SALIDA = os.path.join(ROOT, f"maps_Suerte01_{mr.FECHA_CORTA}")   # -> maps_Suerte01_Nov2026
+print(mr.SALIDA)
+tabla = mr.leer_rangos(os.path.join(ROOT, "Bdatos_Suerte01_Automatizacion_v3.xlsx"))
+print('Done')
