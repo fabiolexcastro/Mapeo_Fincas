@@ -2,10 +2,8 @@
 ##
 import os, sys, importlib, arcpy
 proyecto = arcpy.mp.ArcGISProject("CURRENT")
-ROOT = proyecto.homeFolder   # carpeta del .aprx; debe tener 02_mapas_rcl.py y el Excel. Si no, pega la ruta: r"C:\...\S01_..."
-print(ROOT)
-
-##
+ROOT = r"C:\Users\chern\OneDrive\ALIA2\Proyectos\Banano\Clientes\Sumifru\Sumifru_GIS\LaSuerte0102_gis\S01_Nutricion_GIS\Suerte1_Automatizacion_Nutricion_gis"   # carpeta donde está 02_mapas_rcl.py en ESTE PC
+print(os.path.exists(os.path.join(ROOT, "02_mapas_rcl.py")), os.path.exists(os.path.join(ROOT, "Bdatos_Suerte01_Automatizacion_v3.xlsx")))
 if ROOT not in sys.path:
     sys.path.append(ROOT)
 mr = importlib.import_module("02_mapas_rcl")
