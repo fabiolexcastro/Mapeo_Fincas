@@ -19,3 +19,15 @@ print('Done')
 ##
 errores = mr.crear_mapas("S01", "Layout", "Suerte01_rcl", variables=["N"], rangos=tabla, aprx=proyecto)
 errores
+
+##
+import time
+errores = {}
+vrbs = list(mr.VARIABLES)
+for i, v in enumerate(vrbs, 1):
+    print(f"[{i}/{len(vrbs)}] {v}")
+    errores.update(mr.crear_mapas("S01", "Layout", "Suerte01_rcl", variables=[v], rangos=tabla, aprx=proyecto))
+    if i < len(vrbs):
+        time.sleep(20)
+print(errores)
+print('Done')
